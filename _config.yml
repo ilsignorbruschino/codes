@@ -1,0 +1,21 @@
+title: codes
+description: Programs for mathematics, each available to download.
+url: "https://ilsignorbruschino.github.io"
+baseurl: "/codes"
+lang: en
+
+collections:
+  codes:
+    output: true
+    permalink: /:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: codes
+    values:
+      layout: code
+
+exclude:
+  - README.md
+  - CITATION.cff

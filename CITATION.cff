@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use these programs, please cite them as below."
+type: software
+title: "codes: programs on quasi-strong Lehmer codes of finite Coxeter groups"
+abstract: "Programs that find a quasi-strong Lehmer code of a finite Coxeter group, or prove that none exists, with a SAT solver, and programs that check these results."
+authors:
+  - family-names: Sentinelli
+    given-names: Paolo
+  - family-names: Zatti
+    given-names: Andrea
+version: "1.0"
+date-released: 2026-12-23
+url: "https://ilsignorbruschino.github.io/codes/"
+repository-code: "https://github.com/ilsignorbruschino/codes"
+keywords:
+  - Coxeter groups
+  - Bruhat order
+  - Lehmer codes
+  - quasi-strong Lehmer code
+  - SAT solver
+references:
+  - type: article
+    title: "A weak Lehmer code for type F4"
+    authors:
+      - family-names: Sentinelli
+        given-names: Paolo
+      - family-names: Zatti
+        given-names: Andrea
+    year: 2025
+    url: "https://arxiv.org/abs/2509.20981"
+    identifiers:
+      - type: other
+        value: "arXiv:2509.20981"

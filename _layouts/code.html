@@ -1,0 +1,42 @@
+---
+layout: default
+---
+<article class="scheda">
+  <p class="codice-grande">{{ page.code }}</p>
+  <h1 class="titolo">{{ page.title }}</h1>
+
+  <div class="descrizione">
+    {{ content }}
+  </div>
+
+  <dl class="dati">
+    {% if page.language %}<dt>Language</dt><dd>{{ page.language }}</dd>{% endif %}
+    {% if page.requires %}<dt>Requires</dt><dd>{{ page.requires }}</dd>{% endif %}
+    {% if page.comments %}<dt>Comments</dt><dd>{{ page.comments }}</dd>{% endif %}
+    {% if page.doi %}<dt>DOI</dt><dd><a href="https://doi.org/{{ page.doi }}">{{ page.doi }}</a></dd>{% endif %}
+    {% if page.keywords %}
+    <dt>Keywords</dt>
+    <dd>{% for k in page.keywords %}<a href="{{ '/' | relative_url }}?q={{ k | url_encode }}">{{ k }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</dd>
+    {% endif %}
+  </dl>
+
+  <table class="catalogo file">
+    <thead>
+      <tr><th scope="col">File</th><th scope="col">Content</th></tr>
+    </thead>
+    <tbody>
+      {% for f in page.files %}
+      {% assign file_name = f.path | split: '/' | last %}
+      <tr>
+        <td><a href="{{ f.path | relative_url }}" download>{{ file_name }}</a></td>
+        <td>{{ f.about }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  {% assign main_name = page.download | split: '/' | last %}
+  <a class="scarica" href="{{ page.download | relative_url }}" download>Download {{ main_name }}</a>
+
+  <p class="indietro"><a href="{{ '/' | relative_url }}">Back to all programs</a></p>
+</article>
